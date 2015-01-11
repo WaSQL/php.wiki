@@ -21,28 +21,30 @@
 1. Download WaSQL from github and place just below your DocumentRoot directory
 1. copy sample.Config.xml to config.xml
 1. Make the following changes to httpd.conf in the conf folder of apache
-	<Directory "C:/Program Files (x86)/Apache Software Foundation/Apache2.2/htdocs">
-	    Options Indexes FollowSymLinks
-	    AllowOverride ALL
-	    RewriteEngine on
-	    #ignore files
-	    RewriteCond %{REQUEST_FILENAME} !-f
-	    #ignore directories
-	    RewriteCond %{REQUEST_FILENAME} !-d
-	    #ignore server-status requests
-	    RewriteCond %{REQUEST_URI} !=/server-status
-	    #pass everything else to WaSQL
-	    RewriteRule ^(.*)$ /php/index.php?_view=$1 [L,QSA]
-	    RewriteRule ^$ /php/index.php?_view=index [L,QSA]
-	    Order allow,deny
-	    Allow from all
-	</Directory>
-	
-	<IfModule alias_module>
-	    Alias /wfiles/ "D:/wasql/wfiles/"
-	    Alias /php/ "D:/wasql/php/"
-	    ScriptAlias /cgi-bin/ "C:/Program Files (x86)/Apache Software Foundation/Apache2.2/cgi-bin/"
-	</IfModule>
+
+    <Directory "C:/Program Files (x86)/Apache Software Foundation/Apache2.2/htdocs">
+        Options Indexes FollowSymLinks
+        AllowOverride ALL
+        RewriteEngine on
+        #ignore files
+        RewriteCond %{REQUEST_FILENAME} !-f
+        #ignore directories
+        RewriteCond %{REQUEST_FILENAME} !-d
+        #ignore server-status requests
+        RewriteCond %{REQUEST_URI} !=/server-status
+        #pass everything else to WaSQL
+        RewriteRule ^(.*)$ /php/index.php?_view=$1 [L,QSA]
+        RewriteRule ^$ /php/index.php?_view=index [L,QSA]
+        Order allow,deny
+        Allow from all
+    </Directory>
+    
+    <IfModule alias_module>
+        Alias /wfiles/ "D:/wasql/wfiles/"
+        Alias /php/ "D:/wasql/php/"
+        ScriptAlias /cgi-bin/ "C:/Program Files (x86)/Apache Software Foundation/Apache2.2/cgi-bin/"
+    </IfModule>
+
 1. restart the apache service by using apachemonitor
 1. Create an empty database called {dbname}
 1. edit config.xml and specify the database to connect to - {dbname}
