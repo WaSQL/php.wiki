@@ -36,7 +36,7 @@ Make the following changes to the Directory tag for htdocs in httpd.conf in the 
     Order allow,deny
     Allow from all
 
-Make the following changes in IfModule alias_module tag for htdocs in httpd.conf in the conf folder of apache
+Make the following changes in IfModule alias_module tag for htdocs in httpd.conf in the conf folder of apache.  Change it to where ever you installed wasql
 
     Alias /wfiles/ "D:/wasql/wfiles/"
     Alias /php/ "D:/wasql/php/"
